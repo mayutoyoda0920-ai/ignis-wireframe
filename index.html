@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ignis Coffee - トップページ ワイヤーフレーム v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  background: #f0f0f0;
+  color: #333;
+  padding: 20px;
+}
+
+.page-title {
+  text-align: center;
+  padding: 24px 0 12px;
+}
+.page-title h1 { font-size: 18px; font-weight: 700; }
+.page-title p { font-size: 12px; color: #999; margin-top: 6px; }
+
+.page-rule {
+  max-width: 420px;
+  margin: 0 auto 24px;
+  padding: 14px 18px;
+  background: #fff3cd;
+  border-radius: 8px;
+  border-left: 4px solid #c8a04a;
+}
+.page-rule p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #665520;
+}
+.page-rule strong { color: #333; }
+
+.wireframe {
+  max-width: 420px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+.section { position: relative; }
+
+.section-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  background: #e74c3c;
+  padding: 2px 8px;
+  border-radius: 4px;
+  z-index: 10;
+  letter-spacing: 0.5px;
+}
+
+.text-line {
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+}
+.text-line.short { width: 40%; }
+.text-line.medium { width: 65%; }
+.text-line.long { width: 85%; }
+.text-line.heading { height: 14px; background: #ccc; }
+.text-line.subheading { height: 10px; background: #d5d5d5; }
+
+/* Heading style: 英語大見出し + ふりがな日本語 */
+.wf-heading {
+  text-align: center;
+  padding: 40px 20px 24px;
+}
+.wf-heading .en {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 1px;
+}
+.wf-heading .ja {
+  font-size: 10px;
+  color: #aaa;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* ===== NAV ===== */
+.announcement {
+  background: #333;
+  padding: 8px 16px;
+  text-align: center;
+  position: relative;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+.nav-logo { font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+.nav-icons { display: flex; gap: 12px; }
+.nav-icon { width: 20px; height: 20px; background: #ddd; border-radius: 4px; }
+.nav-hamburger { display: flex; flex-direction: column; gap: 3px; }
+.nav-hamburger span { width: 18px; height: 2px; background: #999; border-radius: 1px; }
+
+/* ===== HERO SLIDESHOW ===== */
+.hero-slideshow {
+  position: relative;
+  height: 400px;
+  background: #d4cfc8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+.hero-slideshow .hero-title {
+  width: 70%; height: 20px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 4px;
+}
+.hero-slideshow .hero-subtitle {
+  width: 50%; height: 10px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+.hero-slideshow .hero-cta {
+  margin-top: 8px; padding: 10px 32px;
+  background: #333; color: #fff;
+  font-size: 11px; font-weight: 600;
+  border-radius: 100px; letter-spacing: 1px;
+}
+.hero-slideshow .slide-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.hero-slideshow .slide-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+}
+.hero-slideshow .slide-dot.active { background: #fff; }
+.hero-slideshow .slide-label {
+  position: absolute;
+  bottom: 40px;
+  right: 12px;
+  font-size: 10px;
+  color: rgba(0,0,0,0.3);
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 20px;
+}
+.product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+.product-card .product-img {
+  height: 160px;
+  background: #e8e4df;
+  position: relative;
+}
+.product-card .product-img .img-x {
+  position: absolute; inset: 0;
+}
+.product-card .product-img .img-x::before,
+.product-card .product-img .img-x::after {
+  content: ''; position: absolute;
+  background: rgba(0,0,0,0.06);
+}
+.product-card .product-img .img-x::before { width:100%;height:1px;transform:rotate(20deg);top:50%; }
+.product-card .product-img .img-x::after { width:100%;height:1px;transform:rotate(-20deg);top:50%; }
+.product-card .product-info {
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.product-card .product-name { height:8px;width:75%;background:#ddd;border-radius:4px; }
+.product-card .product-price { height:8px;width:35%;background:#ccc;border-radius:4px; }
+
+.section-cta {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  margin: 16px 20px 32px;
+  border: 1px solid #ddd;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  letter-spacing: 0.5px;
+}
+
+/* ===== SUBSCRIPTION ===== */
+.subscription-section {
+  background: #1a1714;
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+}
+.subscription-section .text-line { margin: 0 auto; background: #333; }
+.subscription-section .text-line.heading { background: #444; }
+.subscription-section .sub-cta {
+  display: inline-block;
+  margin-top: 20px; padding: 12px 36px;
+  border: 1px solid #555;
+  border-radius: 100px;
+  font-size: 11px; color: #888;
+  letter-spacing: 1px;
+}
+
+/* ===== SUB PLAN CARDS ===== */
+.sub-plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.sub-plan-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+.sub-plan-card .plan-img {
+  width: 80px; height: 80px;
+  background: #e8e4df;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.sub-plan-card .plan-info {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.sub-plan-card .plan-num {
+  font-size: 10px; font-weight: 700;
+  color: #c8a04a; letter-spacing: 1px;
+}
+.sub-plan-card .plan-title {
+  font-size: 13px; font-weight: 700; color: #333;
+}
+.sub-plan-card .plan-title .plan-ja {
+  font-size: 10px; font-weight: 400; color: #aaa;
+  margin-left: 6px;
+}
+
+/* ===== BREW GUIDE ===== */
+.brew-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 20px;
+}
+.brew-card {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+.brew-card .brew-img { height: 120px; background: #e0ddd8; }
+.brew-card .brew-info {
+  padding: 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+/* ===== NEWSLETTER ===== */
+.newsletter-section {
+  background: #f5f3f0;
+  padding: 36px 24px;
+  text-align: center;
+  position: relative;
+}
+.newsletter-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.newsletter-input .input-box {
+  flex: 1;
+  height: 40px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.newsletter-input .input-btn {
+  height: 40px;
+  padding: 0 20px;
+  background: #333;
+  border-radius: 8px;
+  display: flex; align-items: center;
+}
+.newsletter-input .input-btn .text-line { background: #555; width: 40px; height: 6px; }
+
+/* ===== INSTAGRAM ===== */
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.instagram-grid .insta-img { aspect-ratio: 1; background: #e8e4df; }
+.instagram-grid .insta-img:nth-child(2) { background: #ddd8d2; }
+.instagram-grid .insta-img:nth-child(3) { background: #e0dbd4; }
+.instagram-grid .insta-img:nth-child(4) { background: #d5d0c9; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #1a1714;
+  padding: 36px 24px 24px;
+  position: relative;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.footer-col { display: flex; flex-direction: column; gap: 8px; }
+.footer .text-line { background: #333; }
+.footer .text-line.heading { background: #444; height: 10px; }
+.footer-bottom {
+  border-top: 1px solid #2a2520;
+  padding-top: 16px;
+  text-align: center;
+}
+.footer-bottom .text-line { margin: 0 auto; background: #2a2520; height: 6px; }
+
+/* ===== NOTES ===== */
+.notes {
+  max-width: 420px;
+  margin: 32px auto 0;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+.notes h2 { font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+.notes ul { list-style: none; }
+.notes ul li {
+  font-size: 12px; line-height: 1.8; color: #666;
+  padding: 6px 0 6px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  position: relative;
+}
+.notes ul li::before {
+  content: ''; position: absolute;
+  left: 0; top: 13px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #c8a04a;
+}
+.notes ul li:last-child { border-bottom: none; }
+.note-section {
+  font-size: 10px; font-weight: 700;
+  color: #c8a04a;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 16px 0 8px;
+}
+.note-section:first-child { margin-top: 0; }
+.note-rule {
+  font-size: 11px; color: #e74c3c; font-weight: 600;
+  margin-top: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="page-title">
+  <h1>Ignis Coffee - Top Page Wireframe v2</h1>
+  <p>Shopify Store / Mobile First / Updated Structure</p>
+</div>
+
+<div class="page-rule">
+  <p><strong>表記ルール:</strong> 日本語ページの大見出しは<strong>英語（ふりがな日本語）</strong>で統一。<br>例: Our Selection<span style="font-size:9px;color:#999;margin-left:4px">ignisのおすすめ</span></p>
+</div>
+
+<div class="wireframe">
+
+  <!-- ① Announcement Bar -->
+  <div class="announcement section">
+    <span class="section-tag">① Announcement</span>
+    <div class="text-line" style="background:#555;height:6px;width:60%;margin:0 auto"></div>
+  </div>
+
+  <!-- ② Navigation -->
+  <div class="nav section">
+    <span class="section-tag" style="top:4px;left:4px">② Nav</span>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-logo">IGNIS COFFEE</div>
+    <div class="nav-icons">
+      <div class="nav-icon"></div>
+      <div class="nav-icon"></div>
+    </div>
+  </div>
+
+  <!-- ③ Hero Slideshow (3〜5枚) -->
+  <div class="hero-slideshow section">
+    <span class="section-tag">③ Hero Slide (3〜5枚)</span>
+    <div class="hero-title"></div>
+    <div class="hero-subtitle"></div>
+    <div class="hero-cta">SHOP NOW</div>
+    <div class="slide-dots">
+      <div class="slide-dot active"></div>
+      <div class="slide-dot"></div>
+      <div class="slide-dot"></div>
+      <div class="slide-dot"></div>
+      <div class="slide-dot"></div>
+    </div>
+    <div class="slide-label">Slide 1 of 3〜5</div>
+  </div>
+
+  <!-- ④ Our Selection (ignisのおすすめ) 4つの豆 -->
+  <div class="wf-heading section">
+    <span class="section-tag" style="left:8px;top:24px">④ Our Selection</span>
+    <div class="en">Our Selection</div>
+    <div class="ja">ignisのおすすめ</div>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img"><div class="img-x"></div></div>
+      <div class="product-info">
+        <div class="product-name"></div>
+        <div class="product-price"></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><div class="img-x"></div></div>
+      <div class="product-info">
+        <div class="product-name"></div>
+        <div class="product-price"></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><div class="img-x"></div></div>
+      <div class="product-info">
+        <div class="product-name"></div>
+        <div class="product-price"></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><div class="img-x"></div></div>
+      <div class="product-info">
+        <div class="product-name"></div>
+        <div class="product-price"></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-cta">商品を見る</div>
+
+  <!-- ⑤ （スライド内で完結 — 別セクション不要） -->
+
+  <!-- ⑥ Subscription (定期便の訴求) -->
+  <div class="subscription-section section">
+    <span class="section-tag">⑥ Subscription</span>
+    <div style="text-align:center">
+      <div style="font-size:16px;font-weight:700;color:#666;letter-spacing:1px">Subscription</div>
+      <div style="font-size:10px;color:#555;margin-top:4px;letter-spacing:1px">定期便</div>
+    </div>
+    <div class="text-line medium" style="margin:16px auto 0"></div>
+    <div class="text-line medium" style="margin:6px auto 0"></div>
+    <div class="sub-cta">定期購入はこちら</div>
+  </div>
+
+  <!-- ⑦ コーヒー豆定期便 -->
+  <div class="sub-plans">
+    <div class="sub-plan-card section">
+      <span class="section-tag" style="top:4px;left:4px">⑦</span>
+      <div class="plan-img"></div>
+      <div class="plan-info">
+        <div class="plan-num">PLAN 01</div>
+        <div class="plan-title">Coffee Beans Subscription<span class="plan-ja">コーヒー豆定期便</span></div>
+        <div class="text-line long" style="margin-top:4px"></div>
+      </div>
+    </div>
+
+    <!-- ⑧ コーヒーセット定期便 -->
+    <div class="sub-plan-card section">
+      <span class="section-tag" style="top:4px;left:4px">⑧</span>
+      <div class="plan-img"></div>
+      <div class="plan-info">
+        <div class="plan-num">PLAN 02</div>
+        <div class="plan-title">Coffee Set Subscription<span class="plan-ja">コーヒーセット定期便</span></div>
+        <div class="text-line long" style="margin-top:4px"></div>
+      </div>
+    </div>
+
+    <!-- ⑨ ドリップバッグ定期便 -->
+    <div class="sub-plan-card section">
+      <span class="section-tag" style="top:4px;left:4px">⑨</span>
+      <div class="plan-img"></div>
+      <div class="plan-info">
+        <div class="plan-num">PLAN 03</div>
+        <div class="plan-title">Drip Bag Subscription<span class="plan-ja">ドリップバッグ定期便</span></div>
+        <div class="text-line long" style="margin-top:4px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑩ Brew Guides -->
+  <div class="wf-heading section">
+    <span class="section-tag" style="left:8px;top:24px">⑩ Brew Guides</span>
+    <div class="en">Brew Guides</div>
+    <div class="ja">淹れ方ガイド</div>
+  </div>
+  <div class="brew-grid">
+    <div class="brew-card">
+      <div class="brew-img"></div>
+      <div class="brew-info">
+        <div class="text-line medium"></div>
+        <div class="text-line short"></div>
+      </div>
+    </div>
+    <div class="brew-card">
+      <div class="brew-img"></div>
+      <div class="brew-info">
+        <div class="text-line medium"></div>
+        <div class="text-line short"></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-cta">Read More</div>
+
+  <!-- ⑪ Newsletter -->
+  <div class="newsletter-section section">
+    <span class="section-tag">⑪ Newsletter</span>
+    <div style="text-align:center">
+      <div style="font-size:14px;font-weight:700;color:#333;letter-spacing:0.5px">Subscribe to our Emails</div>
+      <div style="font-size:10px;color:#999;margin-top:4px">メールマガジンの登録</div>
+    </div>
+    <div class="newsletter-input">
+      <div class="input-box"></div>
+      <div class="input-btn"><div class="text-line" style="width:40px;height:6px;background:#555"></div></div>
+    </div>
+  </div>
+
+  <!-- ⑫ Instagram -->
+  <div class="wf-heading section">
+    <span class="section-tag" style="left:8px;top:24px">⑫ Instagram</span>
+    <div class="en">Instagram</div>
+    <div class="ja">@igniscoffee</div>
+  </div>
+  <div class="instagram-grid">
+    <div class="insta-img"></div>
+    <div class="insta-img"></div>
+    <div class="insta-img"></div>
+    <div class="insta-img"></div>
+  </div>
+
+  <!-- ⑬ Footer -->
+  <div class="footer section">
+    <span class="section-tag">⑬ Footer</span>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="text-line heading short"></div>
+        <div class="text-line medium"></div>
+        <div class="text-line medium"></div>
+        <div class="text-line medium"></div>
+      </div>
+      <div class="footer-col">
+        <div class="text-line heading short"></div>
+        <div class="text-line medium"></div>
+        <div class="text-line medium"></div>
+        <div class="text-line medium"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="text-line short" style="margin:0 auto"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Notes -->
+<div class="notes">
+  <h2>Section Notes</h2>
+
+  <div class="note-section">① Announcement Bar</div>
+  <ul>
+    <li>送料無料ライン・セール情報・新着情報など</li>
+  </ul>
+
+  <div class="note-section">② Navigation</div>
+  <ul>
+    <li>ハンバーガーメニュー（モバイル）/ ロゴ中央 / カート・検索アイコン</li>
+    <li>メニュー: ホーム / 商品一覧 / 卸売 / FAQ / お問い合わせ</li>
+  </ul>
+
+  <div class="note-section">③ Hero Slideshow</div>
+  <ul>
+    <li>スライド 3〜5枚の画像スライドショー</li>
+    <li>各スライドにキャッチコピー + CTA</li>
+    <li>ドットインジケーター付き</li>
+  </ul>
+
+  <div class="note-section">④ Our Selection（ignisのおすすめ）</div>
+  <ul>
+    <li>旧「Featured Collection」「人気商品」「ベストセラー」→ 統合して廃止</li>
+    <li>4つのおすすめコーヒー豆を 2×2 グリッドで表示</li>
+    <li>CTA：「商品を見る」（旧「商品一覧」から変更）</li>
+  </ul>
+  <div class="note-rule">※ 人気商品・ベストセラーのセクションは削除</div>
+
+  <div class="note-section">⑥ Subscription（定期便の訴求）</div>
+  <ul>
+    <li>ダークブロックで定期便全体の訴求</li>
+    <li>CTA：「定期購入はこちら」</li>
+  </ul>
+
+  <div class="note-section">⑦ コーヒー豆定期便</div>
+  <ul>
+    <li>PLAN 01: Coffee Beans Subscription</li>
+    <li>画像 + 説明テキスト</li>
+  </ul>
+
+  <div class="note-section">⑧ コーヒーセット定期便</div>
+  <ul>
+    <li>PLAN 02: Coffee Set Subscription</li>
+    <li>画像 + 説明テキスト</li>
+  </ul>
+
+  <div class="note-section">⑨ ドリップバッグ定期便</div>
+  <ul>
+    <li>PLAN 03: Drip Bag Subscription</li>
+    <li>画像 + 説明テキスト</li>
+  </ul>
+
+  <div class="note-section">⑩ Brew Guides（淹れ方ガイド）</div>
+  <ul>
+    <li>そのまま維持</li>
+    <li>CTA：「Read More」で詳細ページへ遷移</li>
+  </ul>
+
+  <div class="note-section">⑪ Subscribe to our Emails</div>
+  <ul>
+    <li>旧表記を維持、ふりがな「メールマガジンの登録」</li>
+    <li>メールアドレス入力 + 登録ボタン</li>
+  </ul>
+
+  <div class="note-section">⑫ Instagram</div>
+  <ul>
+    <li>4列フィード画像</li>
+    <li>@igniscoffee への導線</li>
+  </ul>
+
+  <div class="note-section">⑬ Footer</div>
+  <ul>
+    <li>ナビリンク / SNSリンク / 法的情報 / コピーライト</li>
+  </ul>
+
+  <div class="note-section" style="color:#e74c3c">削除・変更まとめ</div>
+  <ul>
+    <li>Featured Collection → Our Selection（ignisのおすすめ）に名称変更</li>
+    <li>CTA「商品一覧」→「商品を見る」に変更</li>
+    <li>「人気商品」セクション → 削除</li>
+    <li>「ベストセラー」セクション → 削除</li>
+    <li>Brand Story → 削除（aboutページ完成後に移行）</li>
+    <li>Categories → 削除</li>
+    <li>Store Info → 削除（aboutページ完成後に移行）</li>
+    <li>Coffee Diagnosis → 削除（トップから除外）</li>
+  </ul>
+
+  <div class="note-section" style="color:#2980b9">見出し表記ルール</div>
+  <ul>
+    <li>日本語ページの大見出しは「英語（ふりがな日本語）」で統一</li>
+    <li>例: Our Selection <span style="font-size:10px;color:#aaa">ignisのおすすめ</span></li>
+    <li>例: Brew Guides <span style="font-size:10px;color:#aaa">淹れ方ガイド</span></li>
+    <li>例: Subscribe to our Emails <span style="font-size:10px;color:#aaa">メールマガジンの登録</span></li>
+  </ul>
+</div>
+
+</body>
+</html>
