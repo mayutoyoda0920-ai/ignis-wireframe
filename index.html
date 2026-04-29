@@ -113,6 +113,25 @@ body {
 .nav-hamburger { display: flex; flex-direction: column; gap: 3px; }
 .nav-hamburger span { width: 18px; height: 2px; background: #999; border-radius: 1px; }
 
+/* ===== COFFEE DIAGNOSIS BANNER ===== */
+.diagnosis-banner {
+  background: linear-gradient(135deg, #c8a04a 0%, #b8903a 100%);
+  padding: 36px 24px;
+  text-align: center;
+  position: relative;
+}
+.diagnosis-banner .diag-cta {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 36px;
+  background: #fff;
+  border-radius: 100px;
+  font-size: 11px;
+  color: #333;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
 /* ===== HERO SLIDESHOW ===== */
 .hero-slideshow {
   position: relative;
@@ -431,6 +450,18 @@ body {
     <div class="slide-label">Slide 1 of 3〜5</div>
   </div>
 
+  <!-- ③-b Coffee Diagnosis Banner -->
+  <div class="diagnosis-banner section">
+    <span class="section-tag">③-b Coffee Diagnosis</span>
+    <div style="text-align:center">
+      <div style="font-size:16px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:1px">Coffee Diagnosis</div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:1px">コーヒー診断</div>
+    </div>
+    <div class="text-line medium" style="margin:14px auto 0;background:rgba(255,255,255,0.3)"></div>
+    <div class="text-line medium" style="margin:6px auto 0;background:rgba(255,255,255,0.2)"></div>
+    <div class="diag-cta">診断をはじめる</div>
+  </div>
+
   <!-- ④ Our Selection (ignisのおすすめ) 4つの豆 -->
   <div class="wf-heading section">
     <span class="section-tag" style="left:8px;top:24px">④ Our Selection</span>
@@ -612,6 +643,14 @@ body {
     <li>スライド 3〜5枚の画像スライドショー</li>
     <li>各スライドにキャッチコピー + CTA</li>
     <li>ドットインジケーター付き</li>
+  </ul>
+
+  <div class="note-section">③-b Coffee Diagnosis（コーヒー診断）</div>
+  <ul>
+    <li>ヒーロースライド直下に配置（最初の導線）</li>
+    <li>ゴールドのアクセントカラーで目立たせる</li>
+    <li>CTA：「診断をはじめる」→ コーヒー診断ページへ遷移</li>
+    <li>リンク先: coffee-diagnosis.html</li>
   </ul>
 
   <div class="note-section">④ Our Selection（ignisのおすすめ）</div>
